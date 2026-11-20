@@ -180,8 +180,11 @@
 
   <profiles>
     <profile>
-      <!-- mvn -P list antrun:run -Darchive='archive' -resource='resource' -->
+      <!-- mvn -P list antrun:run -Darchive='archive' -Dresource='resource' [-Dformat=html|json] -->
       <id>list</id>
+      <properties>
+        <format>html</format>
+      </properties>
       <build>
         <plugins>
           <plugin>
@@ -200,6 +203,7 @@
                     <path refid="maven.test.classpath"/>
                   </classpath>
                   <jvmarg value="-Djava.util.logging.config.file=${resource}/logging.properties" />
+                  <arg value="--${format}" />
                   <arg value="${archive}" />
                 </java>
               </target>
